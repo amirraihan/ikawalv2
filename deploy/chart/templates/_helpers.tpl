@@ -24,8 +24,10 @@ app.kubernetes.io/instance: {{ .Release.Name | quote }}
 {{- if not .Values.auth.allowedGroups -}}{{ fail "Set at least one auth.allowedGroups entry" }}{{- end -}}
 {{- else if eq .Values.auth.mode "platform" -}}
 {{- if ne .Values.routing.mode "istio" -}}{{ fail "auth.mode=platform uses the PCAI Istio gateway SSO; set routing.mode=istio" }}{{- end -}}
+{{- else if eq .Values.auth.mode "none" -}}
+{{- if ne .Values.routing.mode "istio" -}}{{ fail "auth.mode=none routes straight to the app; set routing.mode=istio" }}{{- end -}}
 {{- else -}}
-{{- fail "auth.mode must be platform or app" -}}
+{{- fail "auth.mode must be platform, app or none" -}}
 {{- end -}}
 {{- if and (eq .Values.routing.mode "ingress") (not .Values.ingress.tlsSecretName) -}}{{ fail "Ingress mode requires ingress.tlsSecretName" }}{{- end -}}
 {{- end -}}

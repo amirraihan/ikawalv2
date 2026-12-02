@@ -11,10 +11,10 @@ Fail HTML itu adalah hasil (output) — edit templat di sini dan bina semula.
 
 | Fail | Guna |
 |------|------|
-| `app.template.html` | Templat app IRINGKAWAL BPK 2026 (token `/*__SHEETJS__*/`, `/*__DEFAULT_DATA__*/[]`, `__DEVIN_AVATAR__`) |
+| `app.template.html` | Templat app IKAWAL BPK 2026 (token `/*__SHEETJS__*/`, `/*__DEFAULT_DATA__*/[]`, `__DEVIN_AVATAR__`) |
 | `sistem.template.html` | Templat Sistem Pengurusan Data Tahanan + Reman 35 (token `/*__SHEETJS__*/`, `__SEED__`, `__DEVIN_AVATAR__`) |
 | `sheetjs.min.js` | Pustaka SheetJS (import/eksport Excel), dibenam ke dalam HTML |
-| `data.json` | Data IRINGKAWAL (2115 baris, 15 kolum) untuk `app.html` |
+| `data.json` | Data IKAWAL (2115 baris, 15 kolum) untuk `app.html` |
 | `seed.json` | Data sistem tahanan (2115 rekod) untuk `sistem_tahanan.html` |
 | `devin_b64.txt` | Avatar Devin (data URI JPEG base64) |
 | `build_app.py` | Bina `app/static/app.html` |

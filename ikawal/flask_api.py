@@ -1,4 +1,4 @@
-"""Flask blueprint exposing the IKAWAL engines on top of the Iringkawal app.
+"""Flask blueprint exposing the IKAWAL engines on top of the Ikawal app.
 
 Registered by ``app.py`` (guarded import) so the UC-2/3/4 engines — reman alerts,
 risk scoring, decision support, depot forecasting and the monthly report — become
@@ -167,7 +167,7 @@ def _hdr() -> str:
         '<button class="ik-burger" id="hamburger" aria-label="Menu">\u2630</button>'
         '<div style="display:flex;align-items:center;gap:12px;min-width:0">'
         '<div class="ik-mark">IB</div>'
-        '<div><div class="ik-title">IRINGKAWAL BPK 2026</div>'
+        '<div><div class="ik-title">IKAWAL BPK 2026</div>'
         '<div class="ik-sub">Pengurusan Tahanan Imigresen</div></div></div></header>'
     )
 

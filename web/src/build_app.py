@@ -1,4 +1,4 @@
-"""Bina app.html (IRINGKAWAL BPK 2026) daripada templat + SheetJS + data + avatar Devin.
+"""Bina app.html (IKAWAL BPK 2026) daripada templat + SheetJS + data + avatar Devin.
 
 Guna:
     python web/src/build_app.py

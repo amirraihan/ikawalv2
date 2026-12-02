@@ -216,7 +216,8 @@
           "type": "string",
           "enum": [
             "platform",
-            "app"
+            "app",
+            "none"
           ]
         },
         "image": {

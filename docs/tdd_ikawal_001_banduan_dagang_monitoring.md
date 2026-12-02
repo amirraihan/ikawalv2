@@ -90,7 +90,7 @@ diaudit.
 
 | Pelaku | Tanggungjawab |
 | :--- | :--- |
-| Staff Iringkawal (`staff`) | Muat naik/import, tambah, sunting, padam rekod, eksport, baca UC-2, jana UC-4. |
+| Staff Ikawal (`staff`) | Muat naik/import, tambah, sunting, padam rekod, eksport, baca UC-2, jana UC-4. |
 | Penyelia (`penyelia`) | Sunting dan eksport; lihat UC-2 dan UC-4; tiada padam/muat naik. |
 | Boss (`boss`) | Lihat dan eksport sahaja. |
 | Pemilik Data BPK | Sahkan medan baharu, senarai kod, pengekalan. |

@@ -133,7 +133,7 @@ def build_monthly_pdf(
         canv.rect(0, page[1] - 63, W, 3, stroke=0, fill=1)
         canv.setFillColorRGB(1, 1, 1)
         canv.setFont("Helvetica-Bold", 13.5)
-        canv.drawString(36, page[1] - 26, "IRINGKAWAL ANALYZER — LAPORAN BULANAN EKSEKUTIF (UC-4)")
+        canv.drawString(36, page[1] - 26, "IKAWAL ANALYZER — LAPORAN BULANAN EKSEKUTIF (UC-4)")
         canv.setFont("Helvetica", 8.5)
         canv.setFillColorRGB(203 / 255, 219 / 255, 240 / 255)
         canv.drawString(

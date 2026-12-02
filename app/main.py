@@ -1,5 +1,5 @@
 """
-Iringkawal Analyzer + Supervisor Dashboard - BPK 2026
+Ikawal Analyzer + Supervisor Dashboard - BPK 2026
 =====================================================
 Full-functional Flask + SQLite web application that mirrors the single-file
 `app.html` dashboard. Runnable directly in Visual Studio Code.
@@ -14,7 +14,7 @@ APP_AUTH_MODE=proxy: identity arrives in trusted proxy headers and the local
 login form is bypassed. Locally APP_AUTH_MODE=local keeps the demo logins.
 
 Demo logins (local mode; change via environment variables in production):
-    admin / admin123         (Staff Iringkawal)
+    admin / admin123         (Staff Ikawal)
     penyelia / penyelia123   (Penyelia)
     piyusuf / pegawai123     (Boss)
 """
@@ -197,7 +197,7 @@ def _security_headers(response):
 # ----------------------------------------------------------------------------
 ROLES = {
     "staff": {
-        "label": "Staff Iringkawal",
+        "label": "Staff Ikawal",
         "icon": "\U0001f9d1\u200d\U0001f4bc",
         "can": {"upload": True, "add": True, "edit": True, "del": True, "export": True},
     },
@@ -1399,7 +1399,7 @@ def api_export_pdf():
 
     pdf_bytes = build_pdf(subset, period_label(period))
     audit("Jana Laporan PDF", f"{period_label(period)} \u00b7 {len(subset)} rekod")
-    filename = f"Iringkawal_Laporan_{dt.datetime.now():%Y%m%d_%H%M}.pdf"
+    filename = f"Ikawal_Laporan_{dt.datetime.now():%Y%m%d_%H%M}.pdf"
     return send_file(io.BytesIO(pdf_bytes), as_attachment=True,
                      download_name=filename, mimetype="application/pdf")
 
@@ -1420,7 +1420,7 @@ def api_export_pdf_custom():
     label = describe_custom_filters(f)
     pdf_bytes = build_custom_pdf(subset, label)
     audit("Jana Laporan PDF (Pilihan)", f"{label} \u00b7 {len(subset)} rekod")
-    filename = f"Iringkawal_Pilihan_{dt.datetime.now():%Y%m%d_%H%M}.pdf"
+    filename = f"Ikawal_Pilihan_{dt.datetime.now():%Y%m%d_%H%M}.pdf"
     return send_file(io.BytesIO(pdf_bytes), as_attachment=True,
                      download_name=filename, mimetype="application/pdf")
 
@@ -1446,7 +1446,7 @@ class _NumberedCanvas(pdf_canvas.Canvas):
         w = self._pagesize[0]
         self.setFont("Helvetica", 7.5)
         self.setFillColorRGB(0.51, 0.57, 0.65)
-        self.drawString(34, 18, "Iringkawal Analyzer + Supervisor Dashboard \u00b7 BPK 2026")
+        self.drawString(34, 18, "Ikawal Analyzer + Supervisor Dashboard \u00b7 BPK 2026")
         self.drawRightString(w - 34, 18, f"Halaman {self._pageNumber} / {total}")
 
 
@@ -1456,7 +1456,7 @@ def build_pdf(records: list[dict], label: str) -> bytes:
     doc = SimpleDocTemplate(
         buf, pagesize=page, leftMargin=34, rightMargin=34,
         topMargin=74, bottomMargin=30,
-        title="Iringkawal Analyzer - Laporan",
+        title="Ikawal Analyzer - Laporan",
     )
     W = page[0]
     story = []
@@ -1470,7 +1470,7 @@ def build_pdf(records: list[dict], label: str) -> bytes:
         canv.rect(0, page[1] - 59, W, 3, stroke=0, fill=1)
         canv.setFillColorRGB(1, 1, 1)
         canv.setFont("Helvetica-Bold", 15)
-        canv.drawString(34, page[1] - 28, "IRINGKAWAL ANALYZER \u2014 LAPORAN PEMANTAUAN FAIL")
+        canv.drawString(34, page[1] - 28, "IKAWAL ANALYZER \u2014 LAPORAN PEMANTAUAN FAIL")
         canv.setFont("Helvetica", 8.5)
         canv.setFillColorRGB(195 / 255, 212 / 255, 235 / 255)
         canv.drawString(34, page[1] - 45, f"Bahagian Pengurusan Kesalahan (BPK) \u00b7 2026  \u2014  {label}")
@@ -1584,7 +1584,7 @@ def build_custom_pdf(subset: list[dict], filters_label: str) -> bytes:
     doc = SimpleDocTemplate(
         buf, pagesize=page, leftMargin=34, rightMargin=34,
         topMargin=74, bottomMargin=30,
-        title="Iringkawal Analyzer - Laporan Ikut Pilihan",
+        title="Ikawal Analyzer - Laporan Ikut Pilihan",
     )
     styles = getSampleStyleSheet()
     story: list = []
@@ -1606,7 +1606,7 @@ def build_custom_pdf(subset: list[dict], filters_label: str) -> bytes:
         canv.setFillColorRGB(1, 1, 1)
         canv.setFont("Helvetica-Bold", 15)
         canv.drawString(34, page[1] - 28,
-                        "IRINGKAWAL ANALYZER \u2014 LAPORAN PDF")
+                        "IKAWAL ANALYZER \u2014 LAPORAN PDF")
         canv.setFont("Helvetica", 8.5)
         canv.setFillColorRGB(195 / 255, 212 / 255, 235 / 255)
         canv.drawString(34, page[1] - 45,
@@ -1817,7 +1817,7 @@ def reset_and_import() -> int:
 
 # --- IKAWAL engines (UC-2/3/4) — optional, additive integration ---------
 # Registered only if the `ikawal` package and its deps are importable, so the
-# Iringkawal app still runs on its own. Adds /engine and /api/engine/* routes.
+# Ikawal app still runs on its own. Adds /engine and /api/engine/* routes.
 try:  # pragma: no cover
     from ikawal.flask_api import engine_bp  # type: ignore
 
@@ -1836,7 +1836,7 @@ if __name__ == "__main__":
     port = int(os.environ.get("IKAWAL_PORT", "5000"))
     debug = os.environ.get("IKAWAL_DEBUG", "1") == "1"
     print("=" * 68)
-    print("  Iringkawal Analyzer + Supervisor Dashboard - BPK 2026")
+    print("  Ikawal Analyzer + Supervisor Dashboard - BPK 2026")
     print(f"  Dashboard : http://{host}:{port}/")
     print(f"  app.html  : http://{host}:{port}/app   (wired to this backend)")
     print("  Demo: staff2026 / penyelia2026 / boss2026")

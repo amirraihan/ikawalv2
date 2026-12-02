@@ -1,6 +1,6 @@
 # IKAWAL
 
-**Iringkawal Analyzer + Supervisor Dashboard — BPK 2026**
+**Ikawal Analyzer + Supervisor Dashboard — BPK 2026**
 
 A monitoring and decision-support system for remand cases (*reman*) / foreign
 detainees (*banduan dagang*) at BPK. The web app is a Flask + SQLite hub that

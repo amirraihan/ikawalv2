@@ -1,5 +1,5 @@
 # TDD — Dokumen Reka Bentuk Teknikal
-## Sistem IKAWAL — Iringkawal Reman & Data Tahanan JIM Sabah
+## Sistem IKAWAL — Ikawal Reman & Data Tahanan JIM Sabah
 
 > **Nota:** Dalam dokumen ini, **TDD = Technical Design Document** (Dokumen Reka Bentuk Teknikal) —
 > **bukan** Test-Driven Development. TDD menjawab **"BAGAIMANA"** sistem dibina, manakala PRD
@@ -12,7 +12,7 @@
 
 | Perkara | Maklumat |
 |---|---|
-| Tajuk | TDD Sistem IKAWAL (Iringkawal Reman JIM Sabah) |
+| Tajuk | TDD Sistem IKAWAL (Ikawal Reman JIM Sabah) |
 | Versi | 1.0 |
 | Tarikh | 27 November 2026 |
 | Pemilik Teknikal | Jurutera Sistem / Pembangun IKAWAL |
@@ -38,7 +38,7 @@ menyediakan pembantu AI tempatan (**Devin**) — semuanya tanpa menghantar data 
 Sistem terdiri daripada **empat front-end** atas **satu sumber data**:
 
 1. **Aplikasi Flask + SQLite** (`app.py`, `templates/`) — dashboard pelayan, log masuk berperanan, API JSON, import Excel/CSV, eksport PDF, log audit.
-2. **`app.html`** — Iringkawal BPK 2026 (satu fail berdiri sendiri): log masuk 3 peranan, CRUD, Laporan PDF, Devin.
+2. **`app.html`** — Ikawal BPK 2026 (satu fail berdiri sendiri): log masuk 3 peranan, CRUD, Laporan PDF, Devin.
 3. **`sistem_tahanan.html`** — Sistem Data Tahanan + Auto Cetak Reman 35 (satu fail berdiri sendiri), dengan Devin.
 4. **`dashboard/index.html`** (+ `data.js`) — Dashboard analitik **Reman JIM Sabah** (React + Recharts + Leaflet), dipandu agregat sebenar dan Devin.
 
@@ -87,7 +87,7 @@ berdiri sendiri, manakala Flask mengendalikan data rasmi dalam SQLite.
 ```mermaid
 flowchart TB
   subgraph KLIEN["Lapisan Klien (Pelayar Pegawai)"]
-    A1["app.html — Iringkawal BPK 2026"]
+    A1["app.html — Ikawal BPK 2026"]
     A2["sistem_tahanan.html — Data Tahanan + Reman 35"]
     A3["dashboard/index.html — Reman JIM Sabah"]
     A4["templates/ — UI Flask (index, login)"]
@@ -363,7 +363,7 @@ sequenceDiagram
 
 **GET `/api/me`**
 ```json
-{ "authenticated": true, "role": "staff", "label": "Staff Iringkawal",
+{ "authenticated": true, "role": "staff", "label": "Staff Ikawal",
   "name": "PI YUSUF",
   "can": { "upload": true, "add": true, "edit": true, "del": true, "export": true } }
 ```
@@ -566,7 +566,7 @@ IKAWAL/
 ├─ templates/
 │  ├─ index.html                # Dashboard pelayan
 │  └─ login.html                # Log masuk pelayan
-├─ app.html                     # App berdiri sendiri (Iringkawal BPK 2026)
+├─ app.html                     # App berdiri sendiri (Ikawal BPK 2026)
 ├─ sistem_tahanan.html          # Data tahanan + cetak Reman 35
 ├─ reman35_contoh.html          # Contoh borang
 ├─ devin.png                    # Avatar Devin

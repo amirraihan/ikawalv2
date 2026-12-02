@@ -14,7 +14,7 @@ spec:
     - timeout: 210s
       route:
         - destination:
-            {{- if eq .Values.auth.mode "platform" }}
+            {{- if or (eq .Values.auth.mode "platform") (eq .Values.auth.mode "none") }}
             host: {{ printf "%s-app.%s.svc.cluster.local" (include "pcai.name" .) .Release.Namespace | quote }}
             port:
               number: 8000

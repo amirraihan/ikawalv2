@@ -1,7 +1,7 @@
 apiVersion: v2
-name: iiring-g2
-description: iiring escort system-capstone G2
+name: ikawal-g2
+description: ikawal system-capstone G2
 type: application
-version: 1.0.5
-appVersion: "1.0.5"
+version: 1.0.2
+appVersion: "1.0.2"
 keywords: [hpe, pcai, litellm, keycloak, workshop]

@@ -8,7 +8,11 @@ metadata:
 data:
   APP_BASE_URL: {{ .Values.litellm.baseURL | quote }}
   APP_MODEL: {{ .Values.litellm.model | quote }}
+{{- if eq .Values.auth.mode "none" }}
+  APP_AUTH_MODE: "both"
+{{- else }}
   APP_AUTH_MODE: "proxy"
+{{- end }}
   APP_PUBLIC_URL: {{ printf "https://%s" .Values.ezua.virtualService.endpoint | quote }}
   APP_CA_FILE: "/app/certs/pcai-ca.crt"
   {{- if .Values.data.claimName }}
